@@ -1,0 +1,24 @@
+[package]
+name = "jsonlatch"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+license = "MIT OR Apache-2.0"
+authors = ["João Víctor Oliveira Santos <sektronium>"]
+repository = "https://github.com/sektronium/jsonlatch"
+description = "Strict RFC 8259 JSON parser, zero-DOM SWAR JsonTape, and RFC 8785 JCS canonicalization (0 unsafe, Kani-verified SWAR)"
+keywords = ["json", "jcs", "rfc8785", "canonical", "security"]
+categories = ["encoding", "parser-implementations"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
